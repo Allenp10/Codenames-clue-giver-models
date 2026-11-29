@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clue giver · Test turns</title>
+<style>
+:root{color-scheme:light;font:17px/1.5 system-ui,sans-serif;color:#202b2b;background:#f5f3ed}
+main{max-width:45rem;margin:4vh auto;padding:1.5rem}h1{font: bold clamp(2.2rem,6vw,3.5rem)/1.15 Georgia,serif;margin:.3em 0}
+section{background:white;border:1px solid #d8d7cf;padding:1.2rem 1.5rem;border-radius:.6rem;margin:1rem 0}
+label,dt{font-weight:650}input,select{accent-color:#146358;font:inherit}input[type=range]{width:100%;margin:1rem 0}
+dl{display:grid;grid-template-columns:6rem auto;gap:.6rem;margin:.5rem 0}dd{margin:0}
+#clue{color:#146358;font:bold 2.4rem Georgia,serif}p{margin:.4rem 0}summary{cursor:pointer}
+</style></head><body><main><h1>Clue giver</h1>
+<label for="turn">Test turn</label> <select id="turn"></select>
+<section><dl><dt>Targets</dt><dd id="targets"></dd><dt>Avoid</dt><dd id="avoid"></dd>
+<dt>Neutral</dt><dd id="neutral"></dd></dl></section>
+<section><label for="slider">Search tolerance</label> <output id="amount" for="slider"></output>
+<input id="slider" type="range" min="0" max="2" step="0.001">
+<p>Zero gives the exact result. Higher settings allow the search to stop earlier, within the displayed number of score points of the optimum.</p></section>
+<section aria-live="polite"><div id="clue"></div><p id="stats"></p><details><summary>Compare clues</summary><p id="compare"></p></details></section>
+</main><script id="run" type="application/json">__MODEL_DATA__</script><script>
+const run = JSON.parse(document.getElementById('run').textContent);
+const byId = id => document.getElementById(id);
+const turn = byId('turn'), slider = byId('slider');
+for (const board of run.boards) turn.add(new Option(board.row + ' · ' + board.targets.join(', '), board.row - 1));
+// Start with a turn that demonstrates a change. Every test turn is available.
+const demo = run.boards.findIndex(b => b.trace[0][1] !== b.trace[b.trace.length-1][1]
+    && b.reference === b.trace[b.trace.length-1][1]);
+turn.value = String(Math.max(0, demo));
+slider.value = run.defaultTolerance;
+function update(){
+  const b = run.boards[Number(turn.value)], tolerance = Number(slider.value);
+  for(const field of ['targets','avoid','neutral']) byId(field).textContent = b[field].join(', ') || 'None';
+  const index = b.trace.findIndex(step => step[0] <= tolerance);
+  const [,clue,score] = b.trace[index], exact = b.trace[b.trace.length-1];
+  byId('clue').textContent = clue + ' · ' + b.targets.length;
+  byId('amount').textContent = tolerance.toFixed(3);
+  byId('stats').textContent = (index+1) + ' of ' + b.eligible + ' candidates fully scored. Score ' + score.toFixed(3) + '.';
+  byId('compare').textContent = 'Exact search: ' + exact[1] + '. Recorded human clue: ' + b.reference + '.';
+}
+turn.onchange = update; slider.oninput = update; update();
+</script></body></html>
