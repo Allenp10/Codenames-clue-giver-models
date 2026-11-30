@@ -53,6 +53,13 @@ class ClueGiver:
             if b.reference in clue_index:
                 counts[clue_index[b.reference], [self.word_index[w] for w in b.targets]] += 1
 
+        # Inverted index for local retrieval: only observed clues for each target.
+        self.target_postings = []
+        for col in counts.T:
+            ids = np.flatnonzero(col)
+            mass = col[ids]
+            self.target_postings.append((ids, mass / mass.sum() if len(ids) else mass))
+
         # Fraction of a clue's turns targeting each word, shrunk toward zero.
         direct = counts / np.array([freq[c] + 2 for c in self.clues])[:, None]
         # Give unseen pairs some support from words that attract similar human clues.
@@ -65,13 +72,17 @@ class ClueGiver:
         self.association = 0.8 * direct + 0.2 * (direct[:, neighbors] * weights).sum(axis=1)
         self.clue_index = clue_index
 
-    def prepare(self, board):
+    def validate_board(self, board):
         words = board.targets + board.avoid + board.neutral
         if not board.targets or len(set(words)) != len(words):
             raise ValueError("Supply at least one target and list each board word only once.")
         unknown = sorted(set(words) - self.word_index.keys())
         if unknown:
             raise ValueError("Outside training board vocabulary: " + ", ".join(unknown))
+
+    def prepare(self, board):
+        self.validate_board(board)
+        words = board.targets + board.avoid + board.neutral
         targets = [self.word_index[w] for w in board.targets]
         ceiling = self.association[:, targets].min(axis=1)
         for w in words:
@@ -85,31 +96,38 @@ class ClueGiver:
                            [self.word_index[w] for w in board.neutral])
 
     def search(self, space, tolerance, trace=None):
+        return self.search_ranked(space.order, space.ceiling[space.order], space.avoid,
+                                  space.neutral, tolerance, trace)
+
+    def search_ranked(self, order, ceilings, avoid_ids, neutral_ids, tolerance, trace=None):
+        """Branch and bound on the specified candidates; ceilings are in rank order."""
         if not 0 <= tolerance <= 2:
             raise ValueError("Tolerance must be between 0 and 2 score points.")
         best_score = -np.inf
         best_id = None
-        for i, candidate in enumerate(space.order):
+        for i, candidate in enumerate(order):
             strengths = self.association[candidate]
-            avoid = max((strengths[j] for j in space.avoid), default=0.0)
-            neutral = max((strengths[j] for j in space.neutral), default=0.0)
-            score = space.ceiling[candidate] - max(avoid, 0.5 * neutral)
+            avoid = max((strengths[j] for j in avoid_ids), default=0.0)
+            neutral = max((strengths[j] for j in neutral_ids), default=0.0)
+            score = ceilings[i] - max(avoid, 0.5 * neutral)
             if score > best_score:
                 best_score, best_id = score, candidate
             next_pos = i + 1
-            gap = (max(0.0, space.ceiling[space.order[next_pos]] - best_score)
-                   if next_pos < len(space.order) else 0.0)
+            gap = (max(0.0, ceilings[next_pos] - best_score)
+                   if next_pos < len(order) else 0.0)
             if trace is not None:
                 trace.append((float(gap), self.clues[best_id], float(best_score)))
             if gap <= tolerance:
                 return self.clues[best_id], float(best_score), next_pos
         raise AssertionError("Search did not terminate")
 
+    def full_scores(self, ids, ceilings, avoid_ids, neutral_ids):
+        # Leading dimensions may describe one shortlist or a batch of simulations.
+        avoid = self.association[ids[..., None], avoid_ids].max(axis=-1, initial=0.)
+        neutral = self.association[ids[..., None], neutral_ids].max(axis=-1, initial=0.)
+        return ceilings - np.maximum(avoid, 0.5 * neutral)
+
     def exhaustive(self, space):
-        # Independent, vectorized scoring of every eligible candidate.
-        strengths = self.association[space.order]
-        avoid = strengths[:, space.avoid].max(axis=1, initial=0.0)
-        neutral = strengths[:, space.neutral].max(axis=1, initial=0.0)
-        scores = space.ceiling[space.order] - np.maximum(avoid, 0.5 * neutral)
+        scores = self.full_scores(space.order, space.ceiling[space.order], space.avoid, space.neutral)
         winner = int(scores.argmax())
         return self.clues[space.order[winner]], float(scores[winner])

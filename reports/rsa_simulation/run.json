@@ -1,0 +1,48 @@
+{
+  "process": "Section 3 \u00b7 Simulate model and experiment",
+  "split": "train",
+  "train_sha256": "4192ee62dc1e2444941775a1d42249f5f2c984c5b642b4ccf808377285b86e15",
+  "train_rows": 6875,
+  "unique_boards": 6819,
+  "git_head": "85dc90a6a3ba2ab841a533c6321ccf92ff9dab59",
+  "source_sha256": {
+    "model.py": "05780de5ce1f83a1d474158f1d90db3cc24245f2c3eef44f41866192cd0b6d9c",
+    "rsa.py": "7b547ccaf27921ccf8fe1d622e6e4d90cee22d3a404dea637c6810a1fba8ab16",
+    "rsa_speakers.py": "18fd5118c3311cb77c4b2d451b4f104226a353e9ee5d8d2980443e74a862bc02",
+    "sampling.py": "723de0633c665a2015bfb2278cc6ce30dd6517b63d048e5ce59aec6470ecfc85",
+    "simulate_rsa.py": "c067bfccc87805d00db554793241226efcb92266e6c5e5cb46fe4ae3697e106e"
+  },
+  "seed": 20261130,
+  "boards": 300,
+  "target_counts": {
+    "1": 250,
+    "2": 37,
+    "3": 10,
+    "4": 3
+  },
+  "betas": [
+    1,
+    3,
+    6,
+    10
+  ],
+  "finite_budgets": [
+    1,
+    3,
+    10,
+    30,
+    100
+  ],
+  "speakers": [
+    "rsa-global",
+    "rsa-local",
+    "rsa-importance"
+  ],
+  "conditions": 44,
+  "listener_scale": 16,
+  "proposal_floor": 0.0001,
+  "replicates": 20,
+  "choices": 264000,
+  "numpy": "2.0.0",
+  "python": "3.12.1"
+}

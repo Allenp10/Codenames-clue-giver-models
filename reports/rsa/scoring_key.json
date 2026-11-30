@@ -1,0 +1,580 @@
+{
+  "R1": {
+    "version": "6c8886d5b508a6fb",
+    "answers": {
+      "R1-01": {
+        "row": 171,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-02": {
+        "row": 89,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R1-03": {
+        "row": 305,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R1-04": {
+        "row": 93,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-05": {
+        "row": 74,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-06": {
+        "row": 115,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-07": {
+        "row": 82,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-08": {
+        "row": 174,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-09": {
+        "row": 123,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R1-10": {
+        "row": 214,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R1-11": {
+        "row": 87,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-12": {
+        "row": 3,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-13": {
+        "row": 32,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-14": {
+        "row": 78,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-15": {
+        "row": 215,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R1-16": {
+        "row": 9,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-17": {
+        "row": 52,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-18": {
+        "row": 255,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R1-19": {
+        "row": 72,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-20": {
+        "row": 235,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R1-21": {
+        "row": 81,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-22": {
+        "row": 46,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-23": {
+        "row": 260,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R1-24": {
+        "row": 265,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-25": {
+        "row": 63,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-26": {
+        "row": 91,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-27": {
+        "row": 96,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-28": {
+        "row": 202,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-29": {
+        "row": 143,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-30": {
+        "row": 10,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-31": {
+        "row": 27,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-32": {
+        "row": 362,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R1-33": {
+        "row": 152,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-34": {
+        "row": 114,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R1-35": {
+        "row": 161,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-36": {
+        "row": 159,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-37": {
+        "row": 170,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-38": {
+        "row": 136,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R1-39": {
+        "row": 38,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R1-40": {
+        "row": 61,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-41": {
+        "row": 59,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R1-42": {
+        "row": 208,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R1-43": {
+        "row": 86,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-44": {
+        "row": 263,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-45": {
+        "row": 28,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R1-46": {
+        "row": 1,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-47": {
+        "row": 172,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R1-48": {
+        "row": 76,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-49": {
+        "row": 356,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R1-50": {
+        "row": 173,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R1-51": {
+        "row": 54,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-52": {
+        "row": 357,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R1-53": {
+        "row": 164,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R1-54": {
+        "row": 310,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R1-55": {
+        "row": 80,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R1-56": {
+        "row": 65,
+        "targets": 2,
+        "exact": "B"
+      }
+    },
+    "labels": [
+      "original exact",
+      "RSA exact"
+    ]
+  },
+  "R2": {
+    "version": "717dc8efdc5fbfe3",
+    "answers": {
+      "R2-01": {
+        "row": 52,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-02": {
+        "row": 9,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-03": {
+        "row": 305,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R2-04": {
+        "row": 164,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R2-05": {
+        "row": 143,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-06": {
+        "row": 255,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R2-07": {
+        "row": 74,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-08": {
+        "row": 114,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R2-09": {
+        "row": 80,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-10": {
+        "row": 65,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-11": {
+        "row": 215,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R2-12": {
+        "row": 76,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-13": {
+        "row": 159,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-14": {
+        "row": 96,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-15": {
+        "row": 28,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R2-16": {
+        "row": 202,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-17": {
+        "row": 115,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-18": {
+        "row": 32,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-19": {
+        "row": 208,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R2-20": {
+        "row": 87,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-21": {
+        "row": 27,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-22": {
+        "row": 265,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-23": {
+        "row": 123,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R2-24": {
+        "row": 59,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R2-25": {
+        "row": 161,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-26": {
+        "row": 46,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-27": {
+        "row": 362,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R2-28": {
+        "row": 171,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-29": {
+        "row": 38,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R2-30": {
+        "row": 89,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R2-31": {
+        "row": 54,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-32": {
+        "row": 82,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-33": {
+        "row": 170,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-34": {
+        "row": 357,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R2-35": {
+        "row": 61,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-36": {
+        "row": 93,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-37": {
+        "row": 263,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-38": {
+        "row": 91,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-39": {
+        "row": 214,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R2-40": {
+        "row": 78,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-41": {
+        "row": 172,
+        "targets": 3,
+        "exact": "A"
+      },
+      "R2-42": {
+        "row": 260,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R2-43": {
+        "row": 152,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-44": {
+        "row": 86,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-45": {
+        "row": 72,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-46": {
+        "row": 356,
+        "targets": 3,
+        "exact": "B"
+      },
+      "R2-47": {
+        "row": 235,
+        "targets": 1,
+        "exact": "A"
+      },
+      "R2-48": {
+        "row": 310,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R2-49": {
+        "row": 136,
+        "targets": 1,
+        "exact": "B"
+      },
+      "R2-50": {
+        "row": 174,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-51": {
+        "row": 10,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-52": {
+        "row": 173,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-53": {
+        "row": 81,
+        "targets": 2,
+        "exact": "B"
+      },
+      "R2-54": {
+        "row": 3,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-55": {
+        "row": 63,
+        "targets": 2,
+        "exact": "A"
+      },
+      "R2-56": {
+        "row": 1,
+        "targets": 2,
+        "exact": "B"
+      }
+    },
+    "labels": [
+      "original exact",
+      "RSA exact"
+    ]
+  }
+}
