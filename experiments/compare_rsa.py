@@ -39,7 +39,7 @@ def evaluate(model, rsa, split, boards):
             clue, _, checked = model.search(space, tol)
             policies[f"original {tol}"] = (clue, checked)
         fixed, _ = model.exhaustive(replace(space, order=space.order[:2]))
-        policies["fixed 2"] = (fixed, 2)
+        policies["fixed 2"] = (fixed, min(2, len(space.order)))
         for policy, (clue, checked) in policies.items():
             if clue in b.targets + b.avoid + b.neutral or not clue.isalpha():
                 raise AssertionError(f"Ineligible clue at {split}:{i}")

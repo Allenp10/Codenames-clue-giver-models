@@ -28,7 +28,7 @@ The dashed lines show simulated global choice rates, which have no budget parame
 
 ## Reproduce and use the data
 
-From the repository root, run the simulation with `python3 -m cluegiver.simulate_rsa`. NumPy and Matplotlib are in the project's EDA requirements. Use `--output /path/to/directory` for a separate run. Run `python3 -m unittest discover -s tests` for the model and simulation tests.
+From the repository root, run the simulation with `python3 -m cluegiver.simulate_rsa`. Install NumPy and Matplotlib for the simulation. Use `--output /path/to/directory` for a separate run. Run `python3 -m unittest discover -s tests` for the model and simulation tests.
 
 - [Run configuration](run.json) records the seed, effective settings, training file hash, source hashes and software versions.
 - [Board manifest](boards.csv) identifies each board by its one-based data row after the header of the supplied training CSV.

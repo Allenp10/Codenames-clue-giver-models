@@ -24,10 +24,10 @@ On test, only 14 retrieved turns shared any target with the query, and only five
 
 ### Reproduce
 
-Use a Python environment with the dependencies in `requirements-embeddings.txt`. Run the following from the project root. The two pretrained weights are external inputs and require several GB of disk space and RAM. The paths below match the local run.
+Run the following from the project root. The two pretrained weights are external inputs and require several GB of disk space and RAM. The paths below match the local run.
 
 ```sh
-python3 -m pip install -r requirements-embeddings.txt
+python3 -m pip install 'numpy>=1.24,<3' fasttext-wheel==0.9.2 nltk==3.10.4
 curl -fL https://github.com/RaRe-Technologies/gensim-data/releases/download/glove-wiki-gigaword-300/glove-wiki-gigaword-300.gz -o /private/tmp/ccm-glove-wiki-gigaword-300.gz
 curl -fL https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.en.300.bin.gz -o /private/tmp/ccm-fasttext-cc.en.300.bin.gz
 gzip -dc /private/tmp/ccm-fasttext-cc.en.300.bin.gz > /private/tmp/ccm-fasttext-cc.en.300.bin

@@ -110,3 +110,18 @@ class RSASpeakerTests(unittest.TestCase):
             self.turn.generate(LOCAL, np.random.default_rng(1), budget=0)
         with self.assertRaises(ValueError):
             self.turn.log_probability("slip", IMPORTANCE, repeats=0)
+
+    def test_single_replicate_is_bounded_by_retrieval_probability(self):
+        train = [Board(("x",), ("y",), (), "alpha")] * 4 + [Board(("y",), ("x",), (), "bravo")]
+        turn = RSATurn(RSAGiver(ClueGiver(train), 16), train[0], floor=.5, beta=5)
+        for method in (LOCAL, IMPORTANCE):
+            for seed in range(20):
+                p = np.exp(turn.log_probability("alpha", method, budget=4, repeats=1,
+                                                rng=np.random.default_rng(seed)))
+                self.assertLessEqual(p, 1 - (1 - .75) ** 4 + 1e-14)
+                self.assertGreater(p, 0)
+
+    def test_exact_ties_at_large_beta(self):
+        train = [Board(("a",), ("b",), (), clue) for clue in ("first", "second")]
+        turn = RSATurn(RSAGiver(ClueGiver(train), 16), train[0], beta=1e20)
+        np.testing.assert_allclose(np.exp(turn.exact_log_probs()), [.5, .5])

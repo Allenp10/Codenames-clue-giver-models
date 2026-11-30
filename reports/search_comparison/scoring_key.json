@@ -272,7 +272,11 @@
         "targets": 2,
         "exact": "B"
       }
-    }
+    },
+    "labels": [
+      "exact",
+      "approximate"
+    ]
   },
   "R2": {
     "version": "54f0c66043c40286",
@@ -547,6 +551,10 @@
         "targets": 3,
         "exact": "B"
       }
-    }
+    },
+    "labels": [
+      "exact",
+      "approximate"
+    ]
   }
 }

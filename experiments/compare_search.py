@@ -1,7 +1,6 @@
 """Compare adaptive and fixed budgets and prepare the independent reviewer forms."""
 import hashlib
 import json
-import math
 import random
 from collections import defaultdict
 from dataclasses import replace
@@ -23,7 +22,8 @@ def benchmark(model, split):
         for k in (1, 2, 3, 4):
             # Use the same full scorer and ranking as the exhaustive oracle.
             clue, score = model.exhaustive(replace(space, order=space.order[:k]))
-            policies.append((f"fixed {k}", clue, score, k))
+            policies.append((f"fixed {k}", clue, score, min(k, len(space.order))))
+        policies.append(("fixed all", exact, optimum, len(space.order)))
         for tolerance in (0, 0.05, 0.5):
             clue, score, checks = model.search(space, tolerance)
             policies.append((f"adaptive {tolerance}", clue, score, checks))
@@ -48,15 +48,18 @@ def summarize(rows):
     for (split, subset, policy), group in groups.items():
         totals[split, subset, policy] = dict(split=split, subset=subset, policy=policy,
                                             turns=len(group), **{k: mean(r[k] for r in group) for k in metrics})
-    # Expected performance of an independent lottery between neighboring integer budgets.
+    # Match actual mean work, including boards with fewer than k eligible clues.
     # Match effort within each reported split/subset, without selecting particular turns.
     for (split, subset, policy), adaptive in list(totals.items()):
         if not policy.startswith("adaptive"):
             continue
         budget = adaptive["checks"]
-        low, high = math.floor(budget), math.ceil(budget)
-        lower, upper = (totals[split, subset, f"fixed {k}"] for k in (low, high))
-        p = budget - low
+        fixed = [r for (s, group, name), r in totals.items()
+                 if (s, group) == (split, subset) and name.startswith("fixed ")]
+        lower = max((r for r in fixed if r["checks"] <= budget), key=lambda r: r["checks"])
+        upper = min((r for r in fixed if r["checks"] >= budget), key=lambda r: r["checks"])
+        spread = upper["checks"] - lower["checks"]
+        p = (budget - lower["checks"]) / spread if spread else 0.
         name = "matched lottery for " + policy
         totals[split, subset, name] = dict(split=split, subset=subset, policy=name,
             turns=adaptive["turns"], **{k: (1-p)*lower[k]+p*upper[k] for k in metrics})

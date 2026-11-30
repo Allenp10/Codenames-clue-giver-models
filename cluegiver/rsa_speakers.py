@@ -49,12 +49,17 @@ class RSATurn:
     def _draw(self, rng, size):
         return self.valid[np.searchsorted(self._cdf, rng.random(size), side="right")]
 
-    def _log_weights(self, ids, method):
+    def _log_weights(self, ids, method, *, center=None):
         # Score each unique clue once, retaining multiplicities in the returned array.
         distinct, inverse = np.unique(ids, return_inverse=True)
         utilities = self.giver.candidate_utilities(distinct, self.pool.targets,
                                                    self.pool.avoid, self.pool.neutral)
-        weights = self.beta * utilities
+        if center is None:
+            center = utilities.max()
+        # A common offset cancels in softmax. Subtract before multiplying so
+        # tied utilities retain their probability mass even at very large beta.
+        with np.errstate(over="ignore"):
+            weights = self.beta * (utilities - center)
         if method == IMPORTANCE:
             # The uniform prior 1 / |valid| cancels in resampling.
             weights -= np.log(self.q[distinct])
@@ -99,14 +104,33 @@ class RSATurn:
             return float(log_q)
         if rng is None:
             rng = np.random.default_rng()
-        observed = self._log_weights(np.array([cid]), method)[0]
-        # Fix the first draw to the observed clue and integrate over the others.
-        # Exchangeability gives M * q(clue) * E[w_obs / (w_obs + sum w_other)].
+        q = self.q[cid]
+        if len(self.valid) == 1 or q == 1.:
+            return 0.
+        observed_utility = self.giver.candidate_utilities(
+            np.array([cid]), self.pool.targets, self.pool.avoid, self.pool.neutral)[0]
+        observed = -log_q if method == IMPORTANCE else 0.
+        # P(select c) = P(at least one c) * E[share of weight on c | c was drawn].
+        # Every replicate is bounded by the probability of retrieving c.
+        log_miss = np.log1p(-q)
+        hit = -np.expm1(budget * log_miss)
+        others = self.valid[self.valid != cid]
+        other_cdf = self.q[others].cumsum()
+        other_cdf /= other_cdf[-1]
         batch_size = max(1, 65536 // (budget - 1))
         total = -np.inf
         for start in range(0, repeats, batch_size):
-            rivals = self._draw(rng, (min(batch_size, repeats - start), budget - 1))
-            log_rivals = np.logaddexp.reduce(self._log_weights(rivals, method), axis=1)
-            log_share = -np.logaddexp(0., log_rivals - observed)
+            size = min(batch_size, repeats - start)
+            # First success in M draws, conditional on a hit (truncated geometric).
+            misses = np.floor(np.log1p(-rng.random(size) * hit) / log_miss).astype(int)
+            remaining = np.maximum(0, budget - 1 - misses)
+            copies = 1 + rng.binomial(remaining, q)
+            counts = budget - copies
+            cols = np.arange(counts.max())
+            rivals = others[np.searchsorted(other_cdf, rng.random((size, len(cols))), side="right")]
+            weights = self._log_weights(rivals, method, center=observed_utility)
+            log_rivals = np.logaddexp.reduce(weights, axis=1, where=cols < counts[:, None],
+                                             initial=-np.inf)
+            log_share = -np.logaddexp(0., log_rivals - (observed + np.log(copies)))
             total = np.logaddexp(total, np.logaddexp.reduce(log_share))
-        return float(np.log(budget) + log_q + total - np.log(repeats))
+        return float(np.log(hit) + min(0., total - np.log(repeats)))
