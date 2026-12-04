@@ -1,0 +1,24 @@
+{
+ "dataset": "connector",
+ "items": 60,
+ "clues": 2022,
+ "oov": 228,
+ "best_K": Infinity,
+ "asymmetry_means": {
+  "human": 0.1757,
+  "A": 0.1534,
+  "B_best": 0.1844,
+  "B_K1": 0.2288
+ },
+ "rt": {
+  "theta": -2.9829024527814925,
+  "spearman_B_samples": 0.47624340094470696,
+  "spearman_A_negUmax": 0.6715754376215617,
+  "median_rt_by_level": {
+   "Easy": 13.3435,
+   "Hard": 26.313499999999998,
+   "Medium": 22.0235
+  }
+ },
+ "figure": "/tmp/claude-0/-home-user/6476e3ce-65b0-5cd4-8fb8-8cba54fdba73/scratchpad/cn/results/connector_summary.png"
+}

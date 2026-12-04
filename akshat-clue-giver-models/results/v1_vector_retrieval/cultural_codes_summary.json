@@ -1,0 +1,20 @@
+{
+ "dataset": "cultural_codes",
+ "items": 400,
+ "clues": 345,
+ "oov": 55,
+ "best_K": 32.0,
+ "asymmetry_means": {
+  "human": 0.1623,
+  "A": 0.1549,
+  "B_best": 0.1768,
+  "B_K1": 0.2047
+ },
+ "assassin_means": {
+  "human": 0.2821,
+  "A": 0.2645,
+  "B_best": 0.2805,
+  "B_K1": 0.2979
+ },
+ "figure": "/tmp/claude-0/-home-user/6476e3ce-65b0-5cd4-8fb8-8cba54fdba73/scratchpad/cn/results/cultural_codes_summary.png"
+}
