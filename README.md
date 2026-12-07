@@ -48,4 +48,4 @@ Run a module with `python -m` followed by its name. Each command regenerates fil
 | `cluegiver.simulate_rsa` | [Section 3 synthetic choices](reports/rsa_simulation/README.md). Install Matplotlib first with `python -m pip install matplotlib`. |
 | `experiments.compare_embeddings` | [GloVe and fastText benchmarks](reports/embedding_comparison/README.md). The guide supplies dependencies, weights, and required arguments. |
 
-Model code lives in `cluegiver/`, comparison scripts in `experiments/`, and automated checks in `tests/`. The clue givers read `data/clue_generation_task/`. For a descriptive overview of all six task exports, open the [EDA notebook](%28all.csv%29codenames_eda.ipynb).
+Model code lives in `cluegiver/`, comparison scripts in `experiments/`, the paired five-model evaluation framework in [`evaluation/`](evaluation/README.md), and automated checks in `tests/`. The clue givers read `data/clue_generation_task/`. For a descriptive overview of all six task exports, open the [EDA notebook](%28all.csv%29codenames_eda.ipynb).
