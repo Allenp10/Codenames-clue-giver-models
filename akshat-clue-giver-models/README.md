@@ -31,6 +31,7 @@ Linux machine.
 Python 3.10 or newer (tested on 3.13).
 
 ```bash
+git clone https://github.com/gogogo232323/codenames-clue-giver-models.git
 cd codenames-clue-giver-models
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -79,6 +80,22 @@ Without SWOW everything still runs, but falls back to word-vector retrieval
 Results from the report are already committed in `results/` (version-1 outputs
 are in `results/v1_vector_retrieval/`), so you only need to rerun to check or
 change something.
+
+## Start here
+
+`docs/codenames_master_guide.pdf` (source: `docs/codenames_master_guide.md`) is the up-to-date guide to the whole
+project: question, models, math, data, results, next steps, and which older document to read for what.
+
+## New today (7 Dec 2026)
+
+* `mcmc_speaker.py`, `run_mcmc.py`, `paired_mcmc.py`, `report_mcmc.py`, `mcmc_traces.py`: Model C, an MCMC
+  (chain-based) speaker. See `README_mcmc.md`. Results in `results/mcmc_explore/`.
+* `run_spread.py`, `run_spread_mcmc.py`, `check_binf.py`: Model B with 1- and 2-step SWOW memory ("B-spread"), the
+  control for Model C. Described in `README_mcmc.md`.
+* `baselines_kh.py`, `run_baselines.py`: a faithful Kumar & Hawkins (2025) baseline on the same Cultural Codes
+  2-3 target split as A and B. Results in `results/baselines/`; write-up in `docs/codenames_kh_baseline.pdf`.
+  Uses `data/kh_swow_embeddings.npz`; the random-walk cache `data/kh_cache/` is rebuilt on first run.
+* `results/cc_multitarget_quick/`: A and B re-fit on Cultural Codes 2-3 target turns only.
 
 ## Files
 
