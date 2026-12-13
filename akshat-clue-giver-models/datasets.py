@@ -47,10 +47,10 @@ def connector_items(lex, experiment=None):
     return items
 
 
-def cultural_codes_items(lex, n_items=500, max_targets=3, seed=0):
+def cultural_codes_items(lex, n_items=500, max_targets=3, seed=0, min_targets=1):
     df = pd.read_csv(os.path.join(DATA, "cultural_codes_clues.csv"))
     df["n_targets"] = df.targets.str.count(r"\|") + 1
-    df = df[df.n_targets <= max_targets]
+    df = df[(df.n_targets <= max_targets) & (df.n_targets >= min_targets)]
     if n_items and n_items < len(df):
         df = df.sample(n_items, random_state=seed)
     items, cache = [], {}
