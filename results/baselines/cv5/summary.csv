@@ -1,3 +1,0 @@
-dataset,model,ll_per_clue,top5,n_clues,n_items
-cc,KH-grid,-5.690192174577679,0.2974735126324368,1227.0,1227.0
-cc,uniform,-9.327952388029873,0.0,1227.0,1227.0
