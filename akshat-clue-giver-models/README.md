@@ -116,3 +116,37 @@ project: question, models, math, data, results, next steps, and which older docu
 * spaCy `en_core_web_lg` 3.8.0 vectors for those words (`lexicon_lg.npz`)
 
 SWOW-EN18 itself: De Deyne, Navarro, Perfors, Brysbaert & Storms (2019).
+
+## 13 Dec 2026: final comparison and controls
+
+The table for the paper is the 5-fold cross-validation over the 1,441 Cultural Codes turns with 2 or 3 targets (1,227 scorable clues):
+
+```
+python run_team_split.py --quick                 # 30 s smoke test (writes to results/*_quick/)
+python run_team_split.py --folds 5               # 60-90 min, 4 cores -> results/cv5/
+python run_baselines.py --datasets cc --cv_folds 5 --models uniform,KH-grid --tag cv5   # K&H on the same folds
+python make_paper_figure.py results/cv5 --kh -5.690                                      # figure
+python run_team_split.py                         # team split (seed 42, 80/20) -> results/team_split/
+python run_team_split.py --drop_missing          # minus the 125 turns with a target that is not a SWOW cue
+python run_controls_connector.py                 # no-board control on Connector
+```
+
+### Excluding boards with words that SWOW does not have (decided 13 Dec)
+
+Four board words have no SWOW cue row: march (SWOW has "March"), roulette, centaur, undertaker.
+The paper's table uses only turns where every board word is a SWOW cue: 666 of the 1,441 turns, 564 scorable clues.
+Run these three in order, one at a time (not in parallel):
+
+```
+python run_team_split.py --folds 5 --drop_missing_board      # A, B, no-board -> results/cv5_cleanboard/
+python run_baselines.py --datasets cc --cv_folds 5 --drop_missing_board --models uniform,KH-grid --tag cv5_cleanboard   # K&H, same folds -> results/baselines/cv5_cleanboard/
+python run_mcmc_cv5.py --drop_missing_board                  # MCMC speaker, same folds; needs results/cv5_cleanboard/params.csv from the first command
+python make_paper_figure.py results/cv5_cleanboard --kh <K&H ll_per_clue from results/baselines/cv5_cleanboard/summary.csv>
+```
+
+`--drop_missing` (without `_board`) drops only the 125 turns where a target is missing.
+The numbers below are from the full 1,441 turns and are to be replaced by the `cv5_cleanboard` run.
+
+Held-out log-likelihood per clue: B (K=inf) -4.425, B (K=16) -4.430, no-board -4.431, B (K=1) -4.929, A -5.267, Kumar & Hawkins -5.690, uniform -9.328.
+`run_cv.py` is now only the Connector comparison; its Cultural Codes rows include one-target turns and are superseded.
+See `docs/codenames_one_hour_review_2026-12-13.pdf`, `docs/paper_draft_sections_2026-12-13.pdf` and `docs/accuracy_audit_2026-12-13.md`.

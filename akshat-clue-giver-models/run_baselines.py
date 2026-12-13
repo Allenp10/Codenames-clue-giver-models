@@ -205,6 +205,14 @@ def main():
     ap.add_argument("--quick", action="store_true", help="fewer optimiser steps, 3 Connector folds")
     ap.add_argument("--tag", default="", help="write to results/baselines/<tag>/")
     ap.add_argument("--cc_max", type=int, default=0, help="cap on CC items (0 = all)")
+    ap.add_argument("--drop_missing_board", action="store_true",
+                    help="CC: drop turns with a board word that has no SWOW cue row (as run_team_split.py)")
+    ap.add_argument("--drop_missing", action="store_true",
+                    help="CC: drop turns with a TARGET that has no SWOW cue row (as run_team_split.py)")
+    ap.add_argument("--cv_folds", type=int, default=0,
+                    help="CC: the same K folds as run_team_split.py --folds K (seed 42)")
+    ap.add_argument("--team_split", action="store_true",
+                    help="CC: use the team split of run_team_split.py (seed 42, 20%% test) instead of 50/50 seed 0")
     args = ap.parse_args()
     global OUT
     if args.tag:
@@ -216,15 +224,29 @@ def main():
     all_items = []
     for d in args.datasets.split(","):
         if d == "cc":
-            its = [it for it in cultural_codes_items(lex, n_items=0, max_targets=3)
+            its = [it for it in cultural_codes_items(lex, n_items=0, max_targets=3, min_targets=2)  # 2-3 targets only: preparing all 7.7k turns needs ~19 GB
                    if len(it.targets) >= 2]
+            if args.drop_missing_board or args.drop_missing:
+                has_row = np.asarray(lex.W.sum(1)).ravel() > 0
+                its = [it for it in its if all(has_row[lex.idx[w]] for w in
+                                               (it.board if args.drop_missing_board else it.targets))]
             rng = np.random.default_rng(0)
             perm = rng.permutation(len(its))
             if args.cc_max:
                 perm = perm[:args.cc_max]
             h = len(perm) // 2
+            if args.team_split:      # same rows as run_team_split.py: first 20% of the seed-42 shuffle is test
+                perm = np.random.default_rng(42).permutation(len(its))
+                k = int(round(0.2 * len(perm)))
+                perm = np.concatenate([perm[k:], perm[:k]]); h = len(perm) - k
             G["splits"][d] = [([its[i] for i in perm[:h]], [its[i] for i in perm[h:]])]
             G["ids"][d] = [list(perm[h:])]
+            if args.cv_folds:        # same folds as run_team_split.py --folds K
+                perm = np.random.default_rng(42).permutation(len(its))
+                fold_of = np.empty(len(its), int); fold_of[perm] = np.arange(len(its)) % args.cv_folds
+                G["splits"][d] = [([its[i] for i in range(len(its)) if fold_of[i] != f],
+                                   [its[i] for i in range(len(its)) if fold_of[i] == f]) for f in range(args.cv_folds)]
+                G["ids"][d] = [[i for i in range(len(its)) if fold_of[i] == f] for f in range(args.cv_folds)]
             all_items += its
             print(f"[cc] {len(its)} in-vocab 2-3 target rows; train {h}, test {len(perm) - h}")
         else:
