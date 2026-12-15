@@ -1,0 +1,63 @@
+{
+  "source_url": "https://raw.githubusercontent.com/SALT-NLP/codenames/9bf4550e681f7a42ac406439b00b0c717f59f13c/data/clue_generation_task/all.csv",
+  "source_commit": "9bf4550e681f7a42ac406439b00b0c717f59f13c",
+  "source_sha256": "5c8310062ac62f5426892699e4b4bbaa7cb8f831e32ecaf5f2f273ca8ee8a9c7",
+  "random_seed": 42,
+  "test_fraction_requested": 0.2,
+  "method": "Randomized group ordering followed by exact-size subset-sum; no label-based selection",
+  "group_links": [
+    "unordered participant-profile pair",
+    "unordered black-word set",
+    "canonical black/tan/targets context"
+  ],
+  "groups_built_before_filtering": true,
+  "raw_rows": 7703,
+  "removed_single_target_rows": 6212,
+  "cleaned_rows": 1491,
+  "train_rows": 1192,
+  "test_rows": 299,
+  "actual_test_fraction": 0.2005365526492287,
+  "target_count_histogram": {
+    "2": 1225,
+    "3": 216,
+    "4": 41,
+    "5": 9
+  },
+  "group_counts": {
+    "all": 350,
+    "train": 274,
+    "test": 76
+  },
+  "shared_participant_profile_signatures": 59,
+  "largest_participant_profile_component": 1466,
+  "limitations": [
+    "No true game/player IDs; profile and board signatures are proxies.",
+    "Individual participants can appear in both splits; this is not unseen-participant evaluation.",
+    "Previously inspected data is not a pristine independent holdout.",
+    "Use only training data to fit features, tune models, or construct learned association tables."
+  ],
+  "checks": {
+    "pinned_source_has_7703_rows": true,
+    "target_histogram_matches_source": true,
+    "only_single_target_rows_removed": true,
+    "all_retained_rows_have_at_least_two_targets": true,
+    "all_eligible_rows_retained": true,
+    "no_source_row_overlap": true,
+    "every_cleaned_row_assigned_once": true,
+    "correct_test_size": true,
+    "correct_train_size": true,
+    "seed_42_reproduces_membership": true,
+    "no_group_overlap": true,
+    "no_participant_pair_overlap": true,
+    "no_black_word_set_overlap": true,
+    "no_canonical_context_overlap": true,
+    "no_context_and_clue_duplicate_overlap": true
+  },
+  "python_version": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "output_sha256": {
+    "cleaned_all.csv": "4fed6b527467766fcc39771f3f4f3adeb363bb5b37e2fdbafcd39f20c07cb593",
+    "train.csv": "b084c616a80ae08e124247b8c6e5d8c4ab7e997f7cd86f28ce0a16396555c18a",
+    "test.csv": "e33a3b71373fa56b1bce87337ea62cf958b3861e750909f94d9acb31c0a502c2",
+    "validation_checks.csv": "6a509cb64e28406c4bdfae463f4e212622607a85b971d5ab5e066f25a7ef134d"
+  }
+}

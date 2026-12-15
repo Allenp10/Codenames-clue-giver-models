@@ -1,0 +1,9 @@
+model,base,K,beta_factor,rho
+C-16,B-inf,16,2.25,0.8
+walk-16,B-inf,16,2.25,1.0
+C-64,B-inf,64,1.5,0.95
+walk-64,B-inf,64,1.5,1.0
+C+-16,rich:back+two,16,1.5,0.8
+walk+-16,rich:back+two,16,2.25,1.0
+C+-64,rich:back+two,64,1.5,1.0
+walk+-64,rich:back+two,64,1.5,1.0

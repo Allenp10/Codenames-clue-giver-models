@@ -1,0 +1,16 @@
+check,passed
+pinned_source_has_7703_rows,True
+target_histogram_matches_source,True
+only_single_target_rows_removed,True
+all_retained_rows_have_at_least_two_targets,True
+all_eligible_rows_retained,True
+no_source_row_overlap,True
+every_cleaned_row_assigned_once,True
+correct_test_size,True
+correct_train_size,True
+seed_42_reproduces_membership,True
+no_group_overlap,True
+no_participant_pair_overlap,True
+no_black_word_set_overlap,True
+no_canonical_context_overlap,True
+no_context_and_clue_duplicate_overlap,True

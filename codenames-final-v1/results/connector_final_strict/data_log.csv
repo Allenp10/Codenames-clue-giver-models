@@ -1,0 +1,12 @@
+,0
+pairs,60
+trials,2250
+drop_board_not_swow,9
+board_words_removed,0
+kept_pairs,51
+kept_trials,1971
+scorable_clues,1770
+unscorable_clues,201
+boards,17
+n_splits,5
+test_pairs_per_fold,"[12, 12, 9, 9, 9]"

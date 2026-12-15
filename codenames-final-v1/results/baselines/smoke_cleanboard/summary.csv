@@ -1,0 +1,2 @@
+dataset,model,ll_per_clue,top5,n_clues,n_items
+cc,uniform,-9.327787323726502,0.0,564.0,564.0

@@ -1,0 +1,9 @@
+# SWOW norms: large and redistributed only by the authors
+*SWOW*.csv
+!data/strength.SWOW-EN.R123.20180827.csv
+data/swow_vectors_*.npy
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+fixes_2026-12-14/_work/
