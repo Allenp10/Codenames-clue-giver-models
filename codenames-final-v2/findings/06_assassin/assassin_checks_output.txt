@@ -1,0 +1,39 @@
+[semantics] case-folded cues ['March']; 4309 response rows folded
+[semantics] SWOW strength.SWOW-EN.R123.20180827.csv: 11481 cues, 982149 cue-response pairs
+A. target selection turns 7319 by n {1: 5869, 2: 1188, 3: 213, 4: 40, 5: 9}
+  all: chosen-vs-unchosen closest-assassin sim: chosen 0.0819 unchosen 0.0831 diff -0.0013 [-0.0036,+0.0011]
+       closest-bystander sim diff -0.0021 [-0.0051,+0.0010]
+  n=1: chosen-vs-unchosen closest-assassin sim: chosen 0.0830 unchosen 0.0832 diff -0.0002 [-0.0030,+0.0026]
+       closest-bystander sim diff -0.0029 [-0.0065,+0.0007]
+  n>=2: chosen-vs-unchosen closest-assassin sim: chosen 0.0774 unchosen 0.0828 diff -0.0054 [-0.0098,-0.0011]
+       closest-bystander sim diff +0.0015 [-0.0038,+0.0067]
+  n>=2: similarity between chosen targets 0.105 vs average green pair on that board 0.030 diff +0.076 [+0.069,+0.083]
+
+B. human clues, final data n = 568
+h_amax                  0.0684
+h_tmin                  0.1395
+h_tmax                  0.4139
+h_omax                  0.1742
+h_pa                    0.0939
+h_a_beats_weakest       0.3680
+h_a_is_top_nontarget    0.1655
+h_a_beats_all           0.0528
+h_o_beats_weakest       0.6197
+nb_amax                 0.0706
+nb_pa                   0.0922
+nb_a_beats_weakest      0.4178
+bp_amax                 0.0617
+bp_pa                   0.0933
+sd_pa_nb                0.0436
+sd_lpw_nb               0.8979
+sd_pa_top               0.0438
+sd_lpw_top              0.7844
+rank_pa                 0.4751
+  h_amax - nb_amax: -0.0022 [-0.0077, +0.0035]
+  h_pa - nb_pa: +0.0017 [-0.0015, +0.0052]
+  h_a_beats_weakest - nb_a_beats_weakest: -0.0498 [-0.0832, -0.0154]
+  h_amax - bp_amax: +0.0067 [+0.0010, +0.0125]
+  h_pa - bp_pa: +0.0006 [-0.0026, +0.0042]
+  share of no-board probability mass on clues with lower assassin mass than the human clue: 0.475 (0.5 = no avoidance) [0.452, 0.498]
+C. leverage: beta*SD(logPwin) under no-board dist = 0.976 ; kappa=1 * beta * SD(assassin mass) = 0.047
+   mean assassin L0 mass for human clue 0.094 ; chance = 3/board size 0.137

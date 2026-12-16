@@ -1,0 +1,16 @@
+[semantics] case-folded cues ['March']; 4309 response rows folded
+[semantics] SWOW strength.SWOW-EN.R123.20180827.csv: 11481 cues, 982149 cue-response pairs
+{'turns': 1441, 'drop_target_not_swow': 101, 'drop_not_in_lexicon': 0, 'board_words_removed': 0, 'drop_board_not_swow': 553, 'drop_green_not_swow': 114, 'kept': 673, 'scorable': 568}
+lexicon words without a row in the shipped file: ['centaur', 'march', 'roulette', 'undertaker'] | filled: ['march'] | turns with such a word on the board: {'centaur': 0, 'march': 143, 'roulette': 0, 'undertaker': 0}
+max |shipped row - their csv row| over 2000 words: 2.9026641784613005e-09
+shipped 3 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+shipped 0 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+shipped 2 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+shipped 1 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+shipped 4 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+fixed 0 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+fixed 2 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+fixed 1 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+fixed 3 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+fixed 4 {'alpha': 14, 'w': 0.64, 'budget': 512, 'lapse': 0.0}
+N 568 K&H held-out LL/clue shipped -5.8148 fixed -5.8009 diff 0.0138 | on march boards (n=122) 0.0643

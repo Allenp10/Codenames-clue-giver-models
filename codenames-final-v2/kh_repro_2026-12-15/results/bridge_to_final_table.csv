@@ -1,0 +1,7 @@
+step,n_clues,mean_response_space,LL,LL_per_clue,params
+"1 K&H setting: all 12,218 words, corrected clues",2148,12218.0,-12750.94,-5.936,a=12 w=0.7 B=512
+2 board words removed from the response space,2142,12198.0,-12484.74,-5.829,a=12 w=0.7 B=512
+3 + response space cut to our lexicon's candidate words,2093,11278.3,-12019.43,-5.743,a=12 w=0.7 B=512
+4 + raw first clues (lower-cased) instead of corrected clues,2028,11278.3,-11609.51,-5.725,a=12 w=0.7 B=512
+4b same as 4 at a=12 w=0.7 B=512 (our final table's fitted values),2028,11278.3,-11609.51,-5.725,a=12 w=0.7 B=512
+"5 our final Connector table, K&H row (held-out 5-fold, our walks; all 60 pairs)",2022,,-11564.87,-5.72,a=12 w=0.7 B=512 in all 5 folds

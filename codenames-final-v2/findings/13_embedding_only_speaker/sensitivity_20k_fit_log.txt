@@ -1,0 +1,28 @@
+n mean sim, no frequency scored LL -6.577 median rank 103 | excluded n=0 LL nan median rank -1
+{'lam': nan, 'mean': 25.844, 'train_ll': -6.575}
+n mean sim scored LL -6.570 median rank 102 | excluded n=0 LL nan median rank -1
+{'lam': nan, 'mean': 26.409, 'freq': -0.16, 'train_ll': -6.565}
+n min sim scored LL -7.267 median rank 240 | excluded n=0 LL nan median rank -1
+{'lam': nan, 'min': 22.612, 'freq': 0.012, 'train_ll': -7.262}
+n mean + min sim scored LL -6.572 median rank 103 | excluded n=0 LL nan median rank -1
+{'lam': nan, 'mean': 26.461, 'min': -0.074, 'freq': -0.16, 'train_ll': -6.565}
+n guesser (Model A in vector space) scored LL -6.489 median rank 88 | excluded n=0 LL nan median rank -1
+{'lam': 5.0, 'pw': 3.089, 'freq': 1.181, 'train_ll': -6.482}
+n mean sim + guesser (B-inf with vector memory) scored LL -6.379 median rank 73 | excluded n=0 LL nan median rank -1
+{'lam': 5.0, 'mean': 12.193, 'pw': 1.818, 'freq': 0.583, 'train_ll': -6.369}
+n frequency only scored LL -8.845 median rank 1496 | excluded n=0 LL nan median rank -1
+{'lam': nan, 'freq': 0.947, 'train_ll': -8.843}
+w mean sim, no frequency scored LL -6.822 median rank 123 | excluded n=89 LL -9.509 median rank 1513
+{'lam': nan, 'mean': 27.225, 'train_ll': -6.822}
+w mean sim scored LL -6.824 median rank 126 | excluded n=89 LL -9.435 median rank 1486
+{'lam': nan, 'mean': 27.493, 'freq': -0.066, 'train_ll': -6.819}
+w min sim scored LL -7.566 median rank 301 | excluded n=89 LL -10.117 median rank 2849
+{'lam': nan, 'min': 23.84, 'freq': 0.087, 'train_ll': -7.56}
+w mean + min sim scored LL -6.825 median rank 128 | excluded n=89 LL -9.439 median rank 1499
+{'lam': nan, 'mean': 27.196, 'min': 0.418, 'freq': -0.069, 'train_ll': -6.819}
+w guesser (Model A in vector space) scored LL -6.915 median rank 104 | excluded n=89 LL -8.799 median rank 659
+{'lam': 5.0, 'pw': 3.178, 'freq': 1.225, 'train_ll': -6.91}
+w mean sim + guesser (B-inf with vector memory) scored LL -6.696 median rank 89 | excluded n=89 LL -9.046 median rank 912
+{'lam': 5.0, 'mean': 15.967, 'pw': 1.484, 'freq': 0.503, 'train_ll': -6.69}
+w frequency only scored LL -9.346 median rank 2151 | excluded n=89 LL -10.922 median rank 15553
+{'lam': nan, 'freq': 1.0, 'train_ll': -9.345}

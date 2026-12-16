@@ -1,0 +1,5 @@
+walks,LL_at_published_params,per_clue,diff_vs_their_run1,per_clue_corr,per_clue_mean_abs_diff,per_clue_max_abs_diff,pooled_best_LL,pooled_best,sum_level_best,grid_max_abs_total_diff
+"their walker, run 1 (their code)",-12658.79,-5.8933,0.0,1.0,0.0,0.0,-12750.94,a=12 w=0.7 B=512,-12641.36,0.0
+"their walker, run 2 (their code)",-12673.99,-5.9004,-15.2,0.99958,0.0587,0.422,-12770.27,a=12 w=0.7 B=512,-12657.04,107.57
+our walker on their graph file,-12669.01,-5.898,-10.22,0.99964,0.0555,0.327,-12760.99,a=12 w=0.7 B=512,-12653.11,73.72
+our walker on our SWOW-EN18 file,-12672.08,-5.8995,-13.29,0.99964,0.0564,0.344,-12763.41,a=12 w=0.7 B=512,-12656.45,78.06

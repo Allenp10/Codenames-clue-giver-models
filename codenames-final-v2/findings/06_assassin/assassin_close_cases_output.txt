@@ -1,0 +1,51 @@
+[semantics] case-folded cues ['March']; 4309 response rows folded
+[semantics] SWOW strength.SWOW-EN.R123.20180827.csv: 11481 cues, 982149 cue-response pairs
+target-assassin max similarity quartile cuts [0.055 0.088 0.147] max 0.694
+
+Q1 (assassin far): n=142, mean target-assassin sim 0.037
+  clue sim to the dangerous assassin: human 0.007 | memory only 0.020 | B+ no-board 0.014 | B+ full 0.012
+  human - no-board: -0.008 [-0.012,-0.003]   human - B+ full: -0.006 [-0.010,-0.001]   B+ full - no-board: -0.002 [-0.002,-0.001]
+  rank of human clue on dangerous-assassin sim among no-board alternatives (0.5 = no avoidance): 0.408 [0.362,0.455]
+  held-out LL, B+ full minus B+ no-board: +0.035 [-0.022,+0.090]   old memory, B-inf minus no-board: +0.063 [-0.004,+0.123]
+
+Q2: n=142, mean target-assassin sim 0.072
+  clue sim to the dangerous assassin: human 0.042 | memory only 0.028 | B+ no-board 0.034 | B+ full 0.030
+  human - no-board: +0.008 [-0.002,+0.020]   human - B+ full: +0.012 [+0.001,+0.024]   B+ full - no-board: -0.003 [-0.005,-0.002]
+  rank of human clue on dangerous-assassin sim among no-board alternatives (0.5 = no avoidance): 0.473 [0.420,0.528]
+  held-out LL, B+ full minus B+ no-board: -0.013 [-0.108,+0.071]   old memory, B-inf minus no-board: +0.006 [-0.097,+0.101]
+
+Q3: n=142, mean target-assassin sim 0.115
+  clue sim to the dangerous assassin: human 0.044 | memory only 0.033 | B+ no-board 0.038 | B+ full 0.033
+  human - no-board: +0.006 [-0.004,+0.017]   human - B+ full: +0.010 [+0.000,+0.022]   B+ full - no-board: -0.005 [-0.006,-0.004]
+  rank of human clue on dangerous-assassin sim among no-board alternatives (0.5 = no avoidance): 0.469 [0.418,0.522]
+  held-out LL, B+ full minus B+ no-board: +0.018 [-0.055,+0.092]   old memory, B-inf minus no-board: +0.048 [-0.035,+0.132]
+
+Q4 (assassin close): n=142, mean target-assassin sim 0.267
+  clue sim to the dangerous assassin: human 0.071 | memory only 0.051 | B+ no-board 0.082 | B+ full 0.064
+  human - no-board: -0.011 [-0.026,+0.005]   human - B+ full: +0.007 [-0.008,+0.024]   B+ full - no-board: -0.018 [-0.023,-0.014]
+  rank of human clue on dangerous-assassin sim among no-board alternatives (0.5 = no avoidance): 0.428 [0.381,0.477]
+  held-out LL, B+ full minus B+ no-board: -0.013 [-0.095,+0.068]   old memory, B-inf minus no-board: +0.035 [-0.052,+0.125]
+
+top 10%: n=57, mean target-assassin sim 0.379
+  clue sim to the dangerous assassin: human 0.089 | memory only 0.063 | B+ no-board 0.115 | B+ full 0.082
+  human - no-board: -0.026 [-0.055,+0.005]   human - B+ full: +0.006 [-0.020,+0.039]   B+ full - no-board: -0.033 [-0.043,-0.024]
+  rank of human clue on dangerous-assassin sim among no-board alternatives (0.5 = no avoidance): 0.424 [0.362,0.489]
+  held-out LL, B+ full minus B+ no-board: -0.075 [-0.232,+0.074]   old memory, B-inf minus no-board: -0.027 [-0.195,+0.136]
+
+ALL: n=568, mean target-assassin sim 0.123
+  clue sim to the dangerous assassin: human 0.041 | memory only 0.033 | B+ no-board 0.042 | B+ full 0.035
+  human - no-board: -0.001 [-0.007,+0.004]   human - B+ full: +0.006 [+0.000,+0.012]   B+ full - no-board: -0.007 [-0.008,-0.006]
+  rank of human clue on dangerous-assassin sim among no-board alternatives (0.5 = no avoidance): 0.445 [0.421,0.470]
+  held-out LL, B+ full minus B+ no-board: +0.007 [-0.036,+0.048]   old memory, B-inf minus no-board: +0.038 [-0.011,+0.083]
+
+corr(target-assassin sim, held-out gain of board) r = -0.055 ; with human-minus-noboard assassin sim r = -0.079
+
+Examples (closest target-assassin pairs): no-board top clues that point at the assassin, and what the full model does with them
+  targets beat+fall | assassin drop (sim 0.69) | human: hit (assassin sim 0.21) | risky clue 'tumble' (assassin sim 0.57): P no-board 0.007 -> full 0.001 (x0.17) | top no-board: hit, hurt, thump | top full: hit, hurt, thump
+  targets scientist+change | assassin switch (sim 0.56) | human: laboratory (assassin sim -0.03) | risky clue 'alter' (assassin sim 0.55): P no-board 0.016 -> full 0.002 (x0.14) | top no-board: science, evolution, new | top full: evolution, science, new
+  targets check+slip | assassin fall (sim 0.56) | human: deposit (assassin sim 0.05) | risky clue 'whoops' (assassin sim 0.48): P no-board 0.003 -> full 0.001 (x0.26) | top no-board: payment, paper, receipt | top full: receipt, payment, paper
+  targets sound+light | assassin ray (sim 0.55) | human: senses (assassin sim -0.05) | risky clue 'sun' (assassin sim 0.68): P no-board 0.017 -> full 0.003 (x0.16) | top no-board: noise, music, bright | top full: noise, music, loud
+  targets wind+light | assassin ray (sim 0.55) | human: elements (assassin sim 0.00) | risky clue 'sun' (assassin sim 0.68): P no-board 0.035 -> full 0.004 (x0.12) | top no-board: breeze, airy, air | top full: airy, breeze, air
+  targets ray+luck | assassin light (sim 0.55) | human: sun (assassin sim 0.48) | risky clue 'bright' (assassin sim 0.73): P no-board 0.007 -> full 0.000 (x0.06) | top no-board: hope, sun, chance | top full: hope, chance, sun
+  targets spy+fighter+scientist | assassin ninja (sim 0.54) | human: profession (assassin sim 0.06) | risky clue 'stealth' (assassin sim 0.79): P no-board 0.021 -> full 0.000 (x0.01) | top no-board: man, science, war | top full: man, war, intelligent
+  targets superhero+ghost+ninja | assassin spy (sim 0.54) | human: character (assassin sim 0.04) | risky clue 'stealth' (assassin sim 0.66): P no-board 0.018 -> full 0.001 (x0.05) | top no-board: invisible, phantom, supernatural | top full: invisible, fantasy, warrior

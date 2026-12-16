@@ -1,0 +1,9 @@
+[semantics] case-folded cues ['March']; 4309 response rows folded
+[semantics] SWOW strength.SWOW-EN.R123.20180827.csv: 11481 cues, 982149 cue-response pairs
+[data] {'turns': 1441, 'drop_target_not_swow': 101, 'drop_not_in_lexicon': 0, 'board_words_removed': 0, 'drop_board_not_swow': 553, 'drop_green_not_swow': 114, 'kept': 673, 'scorable': 568}
+  B+inf  fold 0 start check  : train NLL nan  test LL/clue -4.615 (0s)
+  B+1    fold 0 start default: train NLL 2104.59  test LL/clue -4.916 (236s)
+  B+1    fold 0 start final  : train NLL 2104.59  test LL/clue -4.916 (272s)
+  B+16   fold 0 start final  : train NLL 1964.00  test LL/clue -4.620 (408s)
+  B+16   fold 0 start default: train NLL 1964.02  test LL/clue -4.618 (624s)
+[note] the summary step of this first invocation stopped on a file-reading error, since fixed; the tables were written by a second invocation from the cached fits in jobs/.

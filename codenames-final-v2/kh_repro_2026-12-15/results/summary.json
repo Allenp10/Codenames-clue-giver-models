@@ -1,0 +1,22 @@
+{
+ "n_clues": 2148,
+ "n_pairs": 60,
+ "clues_per_level_rt": {
+  "Easy": 680,
+  "Medium": 723,
+  "Hard": 745
+ },
+ "pairs_level_rt_differs_from_file": 19,
+ "ours_vs_theirs_same_walks_max_abs_logp_diff": 2.913225216616411e-13,
+ "fullvocab_pooled": {
+  "LL": -12750.93531814921,
+  "per_clue": -5.936189626698887,
+  "alpha": 12,
+  "w": 0.7,
+  "budget": 512,
+  "top5": 0.2774674115456238,
+  "median_rank": 28.0
+ },
+ "published_total_search_pragmatics": -12678.830000000002,
+ "published_per_clue_if_2148": -5.902621042830541
+}

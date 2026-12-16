@@ -1,0 +1,4 @@
+response_space,pooled_fit_LL,per_clue,pooled_params,per_level_fit_LL,per_level_per_clue,per_pair_fit_per_clue,uniform_per_clue
+clue tokens of the pair (their public code),-7719.89,-3.594,a=1 w=1.0 B=1,-7719.89,-3.594,-3.594,-3.594
+distinct clues of the pair (types),-5613.77,-2.613,a=2 w=0.7 B=128,-5579.7,-2.598,-2.505,-2.732
+"full vocabulary, 12,218 words (matches published table)",-12750.94,-5.936,a=12 w=0.7 B=512,-12641.36,-5.885,-5.459,-9.411

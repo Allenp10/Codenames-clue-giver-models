@@ -1,0 +1,10 @@
+Level,model,budget,alpha,beta,n_clues,published,their walker run 1,their walker run 2,"our walker, their graph","our walker, our SWOW file"
+Easy,search+pragmatics,512.0,12,0.64,680,-2747.26,-2739.91,-2754.25,-2744.84,-2747.49
+Easy,no pragmatics,512.0,10,1.0,680,-3002.81,-2992.89,-3015.72,-3005.39,-3008.83
+Easy,no search,,8,0.0,680,-4157.33,-4157.33,-4157.33,-4157.33,-4157.33
+Medium,search+pragmatics,1024.0,10,0.64,723,-4742.51,-4739.31,-4740.61,-4742.25,-4742.23
+Medium,no pragmatics,512.0,8,1.0,723,-4852.05,-4850.48,-4852.82,-4849.4,-4850.08
+Medium,no search,,6,0.0,723,-6073.74,-6073.74,-6073.74,-6073.74,-6073.74
+Hard,search+pragmatics,256.0,16,0.64,745,-5189.06,-5179.56,-5179.14,-5181.91,-5182.35
+Hard,no pragmatics,256.0,10,1.0,745,-5268.15,-5260.75,-5258.99,-5264.9,-5265.64
+Hard,no search,,8,0.0,745,-6822.93,-6822.93,-6822.93,-6822.93,-6822.93

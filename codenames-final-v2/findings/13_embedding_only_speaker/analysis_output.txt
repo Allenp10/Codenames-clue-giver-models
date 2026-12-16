@@ -1,0 +1,149 @@
+=== NARROW: same legal candidates as B+ (SWOW lexicon), 568 scored clues, 5-fold held-out ===
+                                        model     ll  med_rank  top5  top100
+                       mean sim, no frequency -6.577     103.0 0.167   0.496
+                                     mean sim -6.570     102.0 0.162   0.498
+                                      min sim -7.267     240.5 0.102   0.377
+                               mean + min sim -6.572     103.0 0.157   0.498
+            guesser (Model A in vector space) -6.489      88.0 0.178   0.518
+mean sim + guesser (B-inf with vector memory) -6.379      73.5 0.174   0.539
+                               frequency only -8.845    1496.0 0.000   0.026
+                                        Bplus -4.280       NaN   NaN     NaN
+                                       A_swow -5.225       NaN   NaN     NaN
+                                      uniform -9.327       NaN   NaN     NaN
+B+ minus embedding (main), group bootstrap: [2.098 1.864 2.346]
+embedding (main) minus uniform: [2.948 2.754 3.146]
+A(SWOW space) minus embedding guesser: [1.263 1.047 1.481]
+share of scored clues where embedding beats B+: 0.183
+
+=== WIDE: 50411-word candidates ===
+                                        model      set   n      ll  chance   gain  med_rank  med_pct  top5  top100  top1000
+                       mean sim, no frequency   scored 568  -6.881  -10.82  3.939     126.0    0.252 0.160   0.479    0.798
+                       mean sim, no frequency excluded  89  -9.652  -10.82  1.168    1532.0    3.066 0.045   0.213    0.461
+                                     mean sim   scored 568  -6.884  -10.82  3.936     128.5    0.257 0.162   0.477    0.796
+                                     mean sim excluded  89  -9.680  -10.82  1.139    1559.0    3.120 0.045   0.213    0.449
+                                      min sim   scored 568  -7.634  -10.82  3.186     310.5    0.621 0.090   0.343    0.688
+                                      min sim excluded  89 -10.379  -10.82  0.441    3131.0    6.259 0.056   0.101    0.315
+                               mean + min sim   scored 568  -6.885  -10.82  3.935     127.0    0.254 0.162   0.479    0.792
+                               mean + min sim excluded  89  -9.686  -10.82  1.133    1590.0    3.182 0.045   0.202    0.449
+            guesser (Model A in vector space)   scored 568  -7.021  -10.82  3.799     105.0    0.210 0.137   0.496    0.764
+            guesser (Model A in vector space) excluded  89  -9.149  -10.82  1.671     873.0    1.746 0.079   0.247    0.506
+mean sim + guesser (B-inf with vector memory)   scored 568  -6.772  -10.82  4.048      95.0    0.190 0.160   0.511    0.796
+mean sim + guesser (B-inf with vector memory) excluded  89  -9.397  -10.82  1.423    1197.0    2.397 0.056   0.225    0.494
+                               frequency only   scored 568  -9.475  -10.82  1.345    2151.0    4.299 0.000   0.037    0.310
+                               frequency only excluded  89 -11.321  -10.82 -0.502   15553.0   31.115 0.022   0.056    0.079
+scored LL (main) CI [-6.772 -6.983 -6.558]  excluded CI [ -9.397 -10.158  -8.625]
+coverage of excluded: 89 of 105 ; uncovered: ['_?_engine_?_', '_book', 'covid', 'datrk', "gentleman's", 'henryviii', 'm____', 'pearlygates', 'r-words', 'rocketscientist', 's_____', 'secrete_', 'splatch', 'stpatrick', 'w__', 'w___']
+
+by type (main model):
+                                                 n     ll  gain  med_rank  top100  top1000  med_rank_simonly  med_rank_guesser  freq_z  swow_link  n_all
+type                                                                                                                                                    
+function word (out, by, down, same)              5  -5.90  4.92      12.0    0.60     0.80              12.0              24.0    4.61       1.00    5.0
+letter pattern or wordplay                       1 -15.47 -4.65   38693.0    0.00     0.00           36657.0           44168.0   -2.81       0.00   10.0
+misspelling                                      1 -13.89 -3.08   24620.0    0.00     0.00           26489.0           25046.0   -1.85       0.00    2.0
+ordinary but rare, inflected or compound word   32  -9.69  1.13    1039.5    0.22     0.50            1320.5            1182.5   -0.26       0.31   34.0
+ordinary word, breaks the stem rule              5  -6.88  3.94     194.0    0.40     0.60             216.0             221.0    1.57       0.80    5.0
+proper name, cultural or topical reference      45  -9.62  1.20    1370.0    0.18     0.47            2541.0             704.0    0.43       0.47   49.0
+scored                                         568  -6.77  4.05      95.0    0.51     0.80             126.0             105.0    1.96       0.00    NaN
+
+frequency control: mean freq z scored 1.96, excluded 0.42
+scored: LL ~ -8.15 + 0.70 * freq ; predicted LL for excluded at their freq -7.856 vs actual -9.397
+sim-only model: predicted -7.768 vs actual -9.652 (scored mean -6.881)
+freq band [-1.54, 1.20]: scored n=143 LL -7.60 rank 231 | excluded n=56 LL -10.02 rank 1798.0
+freq band [1.20, 2.03]: scored n=149 LL -7.01 rank 121 | excluded n=15 LL -6.53 rank 50.0
+freq band [2.03, 2.78]: scored n=142 LL -6.68 rank 99 | excluded n=2 LL -6.47 rank 180.5
+freq band [2.78, 4.70]: scored n=142 LL -5.72 rank 30 | excluded n=4 LL -5.39 rank 103.0
+below scored range: excluded n=9 LL -13.90 rank 23397.0
+
+scored clues B+ misses (LL<-8): n=59, B+ -9.78, embedding narrow -8.87, wide rank median 1369
+
+excluded clues, best to worst (main model):
+              targets          clue                                          type    E_w  rank_w  rank_sim  rank_g  freq_w  n_dir
+        fighter+round         fight           ordinary word, breaks the stem rule  -2.00     1.0       1.0     2.0    3.08    0.0
+           plot+novel     storyline ordinary but rare, inflected or compound word  -2.52     2.0       3.0     3.0    1.25    1.0
+      pass+strike+day           out           function word (out, by, down, same)  -3.62     2.0       4.0     4.0    4.94    2.0
+   embassy+revolution     consulate ordinary but rare, inflected or compound word  -3.89     5.0       1.0    86.0   -0.64    1.0
+            drop+pass           out           function word (out, by, down, same)  -3.88     5.0      12.0     3.0    4.94    2.0
+    superhero+fighter        batman    proper name, cultural or topical reference  -4.02     8.0      11.0     3.0    1.96    1.0
+          ghost+witch     halloween    proper name, cultural or topical reference  -3.96     9.0      11.0     4.0    1.32    2.0
+           match+fair          same           function word (out, by, down, same)  -4.70    12.0       9.0    24.0    4.27    1.0
+            comic+spy        batman    proper name, cultural or topical reference  -4.69    17.0      32.0     5.0    1.96    1.0
+      revolution+lead    leadership           ordinary word, breaks the stem rule  -5.35    17.0      30.0    16.0    1.44    1.0
+    superhero+fighter     spiderman    proper name, cultural or topical reference  -5.31    21.0      19.0    34.0    0.56    1.0
+            day+stock       trading ordinary but rare, inflected or compound word  -5.17    21.0      22.0    27.0    2.04    0.0
+         spring+green      blooming ordinary but rare, inflected or compound word  -5.30    21.0      17.0    51.0   -0.64    0.0
+superhero+millionaire        batman    proper name, cultural or topical reference  -5.41    29.0      28.0    14.0    1.96    2.0
+        unicorn+light      rainbows ordinary but rare, inflected or compound word  -5.62    35.0      42.0    31.0    0.39    1.0
+          comic+cover         manga    proper name, cultural or topical reference  -5.51    36.0      52.0    29.0    1.41    0.0
+          witch+alien     halloween    proper name, cultural or topical reference  -6.35    50.0      68.0    45.0    1.32    1.0
+      fall+drop+crash       plummet ordinary but rare, inflected or compound word  -5.91    58.0     130.0    36.0   -0.14    2.0
+          alien+space           ufo    proper name, cultural or topical reference  -6.70    79.0      96.0    82.0    0.47    2.0
+           drop+crash       plummet ordinary but rare, inflected or compound word  -6.38    92.0     118.0    96.0   -0.14    1.0
+           cold+death   hypothermia ordinary but rare, inflected or compound word  -6.75   120.0     215.0    63.0   -0.48    0.0
+             bond+spy         james    proper name, cultural or topical reference  -7.10   126.0     182.0   134.0    1.92    2.0
+           angel+soul     afterlife ordinary but rare, inflected or compound word  -7.40   138.0     160.0   127.0    0.85    0.0
+ leprechaun+superhero   fantastical ordinary but rare, inflected or compound word  -7.01   140.0     118.0   242.0   -0.20    0.0
+      scientist+alien        sci-fi    proper name, cultural or topical reference  -7.27   153.0      29.0  1518.0   -2.53    0.0
+             bond+spy         james    proper name, cultural or topical reference  -7.36   168.0     184.0   281.0    1.92    2.0
+       scientist+fair   experiments ordinary but rare, inflected or compound word  -7.15   183.0     294.0   165.0    1.08    1.0
+             spy+bond         james    proper name, cultural or topical reference  -7.41   194.0     181.0   150.0    1.92    2.0
+           club+opera         party           ordinary word, breaks the stem rule  -7.45   194.0     216.0   221.0    3.05    1.0
+     embassy+compound       guarded ordinary but rare, inflected or compound word  -8.04   278.0     167.0  1013.0    0.16    1.0
+           cast+draft          down           function word (out, by, down, same)  -7.42   278.0     261.0   368.0    4.17    1.0
+             cold+spy        russia    proper name, cultural or topical reference  -7.77   340.0     941.0   112.0    2.25    2.0
+         opera+genius        mozart    proper name, cultural or topical reference  -8.25   393.0     659.0   221.0    0.05    2.0
+          death+angel       lucifer    proper name, cultural or topical reference  -8.23   438.0     596.0   167.0    0.24    0.0
+       lead+conductor        metals ordinary but rare, inflected or compound word  -8.09   504.0     607.0   518.0    0.67    0.0
+          mount+light     spotlight ordinary but rare, inflected or compound word  -8.48   593.0     369.0  1131.0    0.73    0.0
+    mass+disease+code      pandemic    proper name, cultural or topical reference  -8.13   614.0     686.0   560.0   -0.26    0.0
+            date+luck          13th    proper name, cultural or topical reference  -8.59   637.0     959.0   423.0    0.72    0.0
+        agent+fighter           fbi    proper name, cultural or topical reference  -8.46   673.0    2127.0   154.0    1.20    1.0
+            date+luck          17th    proper name, cultural or topical reference  -8.77   680.0    1214.0   384.0    0.57    0.0
+          grace+force      divinity ordinary but rare, inflected or compound word  -8.42   748.0     775.0  1048.0   -0.04    0.0
+        racket+switch       doubles ordinary but rare, inflected or compound word  -8.51   803.0     748.0  1234.0    0.81    0.0
+           agent+bond         james    proper name, cultural or topical reference  -8.90   935.0    1243.0   849.0    1.92    1.0
+            spy+agent           007    proper name, cultural or topical reference  -9.28   946.0    2541.0   284.0   -0.32    0.0
+        code+compound           dna    proper name, cultural or topical reference  -8.97  1197.0    3374.0   248.0    1.42    1.0
+         slip+disease  hospitalized ordinary but rare, inflected or compound word  -9.18  1276.0    1866.0   873.0    0.01    0.0
+     novel+revolution          1917    proper name, cultural or topical reference  -9.39  1370.0    2785.0   637.0   -0.46    0.0
+          light+sound    lightening           ordinary word, breaks the stem rule  -9.59  1395.0    1037.0  3353.0   -0.13    1.0
+            pass+drop            by           function word (out, by, down, same)  -9.90  1422.0    6708.0    85.0    4.71    2.0
+           day+center     wednesday    proper name, cultural or topical reference  -9.81  1429.0    1532.0  1420.0    1.30    1.0
+         center+state       midwest    proper name, cultural or topical reference  -9.62  1612.0    1838.0  1521.0    0.64    1.0
+      agent+spy+novel           007    proper name, cultural or topical reference  -9.42  1633.0    4542.0   470.0   -0.32    0.0
+      spy+agent+novel           007    proper name, cultural or topical reference  -9.65  1963.0    4541.0   704.0   -0.32    0.0
+             war+king      militant ordinary but rare, inflected or compound word -10.48  1964.0    1910.0  2348.0    0.57    0.0
+      space+conductor     spaceship           ordinary word, breaks the stem rule -10.00  2850.0     691.0  2973.0    0.41    1.0
+           code+check   diagnostics ordinary but rare, inflected or compound word -11.57  2878.0    3281.0  3293.0   -0.48    0.0
+           green+trip       ireland    proper name, cultural or topical reference -10.55  3066.0    4772.0  1786.0    1.58    1.0
+  scientist+superhero       ironman    proper name, cultural or topical reference -11.01  3140.0    3650.0  3489.0   -0.16    1.0
+           novel+code       booklet ordinary but rare, inflected or compound word -10.55  3336.0    3575.0  4290.0   -0.27    0.0
+         disease+spot    chickenpox ordinary but rare, inflected or compound word -10.89  3545.0    4771.0  2686.0   -1.38    2.0
+            row+cycle       olympic    proper name, cultural or topical reference -10.80  4594.0    5856.0  3635.0    0.82    0.0
+       sound+boom+air          mach    proper name, cultural or topical reference -11.36  4716.0    8529.0  2775.0   -0.10    0.0
+           opera+date        outing ordinary but rare, inflected or compound word -10.68  4980.0    2258.0 19195.0    0.14    1.0
+    disease+wind+mass    casualties ordinary but rare, inflected or compound word -11.13  4988.0    2785.0  6084.0    0.75    0.0
+             tag+time     instagram    proper name, cultural or topical reference -12.20  5477.0    8455.0  2894.0    0.67    0.0
+      mammoth+capital      maryland    proper name, cultural or topical reference -11.38  5739.0    5966.0  5964.0    0.78    0.0
+        luck+play+row     powerball    proper name, cultural or topical reference -12.35  5845.0    9058.0  5037.0   -1.17    0.0
+         vacuum+round        roomba    proper name, cultural or topical reference -11.13  5877.0    9710.0  2991.0   -0.93    0.0
+     center+scientist      pandemic    proper name, cultural or topical reference -11.65  6135.0    6870.0  9590.0   -0.26    0.0
+     change+scientist     alchemist ordinary but rare, inflected or compound word -12.51  7607.0    6275.0 10995.0    0.27    0.0
+          king+poison      regicide ordinary but rare, inflected or compound word -11.61  8476.0   11067.0  5802.0   -1.59    1.0
+           novel+code       davinci    proper name, cultural or topical reference -12.18  9279.0   14596.0  5466.0   -1.07    1.0
+           time+space  metaphysical ordinary but rare, inflected or compound word -14.56 12186.0   13353.0 11347.0    0.31    0.0
+         force+charge electromotive ordinary but rare, inflected or compound word -13.94 13109.0   13201.0 15516.0   -2.88    0.0
+             tag+play    schoolyard ordinary but rare, inflected or compound word -13.32 13671.0   13918.0 15400.0   -0.78    0.0
+     disease+plot+air   coronavirus    proper name, cultural or topical reference -12.47 14503.0   18652.0 12648.0   -3.09    0.0
+       code+point+row         morse    proper name, cultural or topical reference -14.56 14689.0   21366.0 10015.0   -0.34    1.0
+            slip+drop  carelessness ordinary but rare, inflected or compound word -14.46 16315.0   14353.0 22833.0   -0.67    0.0
+           match+pass        tinder    proper name, cultural or topical reference -13.94 16448.0   22442.0 10371.0    0.17    0.0
+        lap+life+wind          dell    proper name, cultural or topical reference -13.78 16450.0   21571.0 11963.0    0.92    0.0
+   compound+drop+beat           h2o    proper name, cultural or topical reference -13.74 18136.0   17119.0 21160.0   -0.43    0.0
+           match+date        tinder    proper name, cultural or topical reference -15.10 19552.0   23669.0 15800.0    0.17    0.0
+          fair+figure         carny ordinary but rare, inflected or compound word -15.21 23397.0   26822.0 18677.0   -1.76    0.0
+         capital+cold     reykjavik    proper name, cultural or topical reference -14.18 23543.0   30000.0 12219.0   -1.08    0.0
+        center+genius   inteligence                                   misspelling -13.89 24620.0   26489.0 25046.0   -1.85    0.0
+         genius+space          elon    proper name, cultural or topical reference -16.31 31453.0   39482.0 13393.0    0.04    0.0
+             row+wake    paddleboat ordinary but rare, inflected or compound word -16.24 38019.0   37340.0 45291.0   -3.12    0.0
+       compound+round          ound                    letter pattern or wordplay -15.47 38693.0   36657.0 44168.0   -2.81    0.0
+          draft+press basketballers ordinary but rare, inflected or compound word -19.00 49015.0   46926.0 49760.0   -3.22    0.0
