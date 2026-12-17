@@ -78,6 +78,7 @@ python findings/contrasts.py                     # every paired contrast quoted 
 | `bplus_k16/` | The final model, B+ with K = 16 sampled candidates (and K = 1) |
 | `mcmc_fullfit/` | MCMC speaker with fitted search parameters (appendix) |
 | `kh_repro_2026-12-15/` | Reproduction of Kumar & Hawkins's published numbers with their code |
+| `demo/` | Interactive notebook: give a clue for a board and see how the final model rates it (see `demo/README.md`) |
 | `data/` | Cultural Codes, Connector, SWOW strengths, vocabulary, the team split |
 | `results/` | Outputs of the final runs only: `spec_cv5_final`, `spec_team_final`, `wc_checks_final`, `connector_final_strict`, `connector_final_all`, `explore_memory`, `mcmc_on_bplus_2026-12-15`, `bplus_k16_2026-12-15`, `mcmc_fullfit_2026-12-15`, `assassin_close_cases.csv` |
 | `archive/` | Earlier scripts, their results and one README per earlier finding; not part of the final results (see `archive/README.md`) |

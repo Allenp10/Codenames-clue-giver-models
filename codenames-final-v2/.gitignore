@@ -18,3 +18,6 @@ results/*_quick/
 # intermediate files of the findings/13 and findings/14 scripts
 findings/*/*.pkl
 findings/14_error_analysis/unscorable.csv
+# log written by the live demo notebook
+demo/demo_clues.csv
+demo/.ipynb_checkpoints/
