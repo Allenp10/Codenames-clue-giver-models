@@ -31,7 +31,7 @@ source .venv/bin/activate
 pip install -r requirements.txt     # numpy, pandas, scipy, matplotlib
 ```
 
-The SWOW strengths file `data/strength.SWOW-EN.R123.20180827.csv` is included, so the code runs as cloned. SWOW is licensed by its authors (https://smallworldofwords.org/en/project/research). The file is included for reproducibility only and is not ours to redistribute, so public copies of this repository should omit it.
+The SWOW strengths file is not included (SWOW is licensed by its authors). Download SWOW-EN18 from https://smallworldofwords.org/en/project/research and place `strength.SWOW-EN.R123.20180827.csv` in `data/` before running the code.
 
 ## Reproduce the final results
 
