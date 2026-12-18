@@ -1,7 +1,0 @@
-# SWOW norms: large and redistributed only by the authors
-*SWOW*.csv
-data/swow_vectors_*.npy
-__pycache__/
-*.pyc
-.venv/
-.DS_Store

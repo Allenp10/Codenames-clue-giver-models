@@ -1,2 +1,0 @@
-dataset,model,ref,diff_per_clue,ci_lo,ci_hi,p_le_0,n_items
-cc,uniform,KH-grid,-3.637760213452193,-3.812286734569356,-3.4693426454745,1.0,1227
