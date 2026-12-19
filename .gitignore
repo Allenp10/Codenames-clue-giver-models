@@ -1,1 +1,22 @@
+# SWOW norms: large and redistributed only by the authors
+*SWOW*.csv
+data/swow_vectors_*.npy
+__pycache__/
+*.pyc
+.venv/
 .DS_Store
+fixes_2026-12-14/_work/
+
+# Explainers, guides, reviews and slides are kept outside the repository
+docs/
+project_docs/
+# run-time caches
+data/kh_cache/
+connector_final/kh_cache/
+results/*_quick/
+# intermediate files of the findings/13 and findings/14 scripts
+findings/*/*.pkl
+findings/14_error_analysis/unscorable.csv
+# log written by the live demo notebook
+demo/demo_clues.csv
+demo/.ipynb_checkpoints/
